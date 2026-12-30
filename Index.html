@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Candy Smart Home AI>/title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #0d1117;
+      color: #c9d1d9;
+      margin: 0;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+    h1 {
+      color: #58a6ff;
+    }
+    button {
+      background-color: #238636;
+      color: white;
+      border: none;
+      padding: 12px 24px;
+      font-size: 16px;
+      border-radius: 6px;
+      cursor: pointer;
+      margin-top: 20px;
+    }
+    button:hover {
+      background-color: #2ea043;
+    }
+    #status {
+      margin-top: 15px;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+  <h1>Candy Smart Home AI</h1>
+  <p>Welcome to your Smart Home assistant interface.</p>
+  <button id="startBtn">Start AI</button>
+  <div id="status">Ready</div>
+
+  <script>
+    document.getElementById('startBtn').addEventListener('click', () => {
+      const statusDiv = document.getElementById('status');
+      statusDiv.textContent = 'Candy AI is listening... Speak your command.';
+
+      if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        const recognition = new SpeechRecognition();
+        recognition.lang = 'en-US';
+
+        recognition.onresult = (event) => {
+          const speechToText = event.results[0][0].transcript;
+          statusDiv.textContent = 'Command received: "' + speechToText + '"';
+        };
+
+        recognition.onerror = (event) = {
+          statusDiv.textContent = 'Microphone error: ' + event.error;
+        };
+
+        recognition.start();
+      } else {
+        statusDiv.textContent = 'Speech recognition not supported in this browser.';
+      }
+    });
+  </script>
+</body>
+</html>
